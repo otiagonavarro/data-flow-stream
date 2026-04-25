@@ -316,8 +316,6 @@ function Dashboard() {
         </Card>
       </div>
 
-      {/* unused but imported helper to avoid dead code */}
-      <LineChart data={[]} className="hidden" />
     </div>
   );
 }
