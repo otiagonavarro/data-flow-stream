@@ -16,8 +16,14 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AppSourcesRouteImport } from './routes/app.sources'
+import { Route as AppSettingsRouteImport } from './routes/app.settings'
+import { Route as AppQualityRouteImport } from './routes/app.quality'
+import { Route as AppPipelinesRouteImport } from './routes/app.pipelines'
+import { Route as AppExecutionsRouteImport } from './routes/app.executions'
 import { Route as AppDestinationsRouteImport } from './routes/app.destinations'
 import { Route as AppConnectorsRouteImport } from './routes/app.connectors'
+import { Route as AppAlertsRouteImport } from './routes/app.alerts'
+import { Route as AppPipelinesIdRouteImport } from './routes/app.pipelines.$id'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -54,6 +60,26 @@ const AppSourcesRoute = AppSourcesRouteImport.update({
   path: '/sources',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppQualityRoute = AppQualityRouteImport.update({
+  id: '/quality',
+  path: '/quality',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPipelinesRoute = AppPipelinesRouteImport.update({
+  id: '/pipelines',
+  path: '/pipelines',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExecutionsRoute = AppExecutionsRouteImport.update({
+  id: '/executions',
+  path: '/executions',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppDestinationsRoute = AppDestinationsRouteImport.update({
   id: '/destinations',
   path: '/destinations',
@@ -64,6 +90,16 @@ const AppConnectorsRoute = AppConnectorsRouteImport.update({
   path: '/connectors',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAlertsRoute = AppAlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPipelinesIdRoute = AppPipelinesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AppPipelinesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -71,20 +107,32 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/app/alerts': typeof AppAlertsRoute
   '/app/connectors': typeof AppConnectorsRoute
   '/app/destinations': typeof AppDestinationsRoute
+  '/app/executions': typeof AppExecutionsRoute
+  '/app/pipelines': typeof AppPipelinesRouteWithChildren
+  '/app/quality': typeof AppQualityRoute
+  '/app/settings': typeof AppSettingsRoute
   '/app/sources': typeof AppSourcesRoute
   '/app/': typeof AppIndexRoute
+  '/app/pipelines/$id': typeof AppPipelinesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/app/alerts': typeof AppAlertsRoute
   '/app/connectors': typeof AppConnectorsRoute
   '/app/destinations': typeof AppDestinationsRoute
+  '/app/executions': typeof AppExecutionsRoute
+  '/app/pipelines': typeof AppPipelinesRouteWithChildren
+  '/app/quality': typeof AppQualityRoute
+  '/app/settings': typeof AppSettingsRoute
   '/app/sources': typeof AppSourcesRoute
   '/app': typeof AppIndexRoute
+  '/app/pipelines/$id': typeof AppPipelinesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -93,10 +141,16 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/app/alerts': typeof AppAlertsRoute
   '/app/connectors': typeof AppConnectorsRoute
   '/app/destinations': typeof AppDestinationsRoute
+  '/app/executions': typeof AppExecutionsRoute
+  '/app/pipelines': typeof AppPipelinesRouteWithChildren
+  '/app/quality': typeof AppQualityRoute
+  '/app/settings': typeof AppSettingsRoute
   '/app/sources': typeof AppSourcesRoute
   '/app/': typeof AppIndexRoute
+  '/app/pipelines/$id': typeof AppPipelinesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -106,20 +160,32 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/login'
     | '/signup'
+    | '/app/alerts'
     | '/app/connectors'
     | '/app/destinations'
+    | '/app/executions'
+    | '/app/pipelines'
+    | '/app/quality'
+    | '/app/settings'
     | '/app/sources'
     | '/app/'
+    | '/app/pipelines/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/forgot-password'
     | '/login'
     | '/signup'
+    | '/app/alerts'
     | '/app/connectors'
     | '/app/destinations'
+    | '/app/executions'
+    | '/app/pipelines'
+    | '/app/quality'
+    | '/app/settings'
     | '/app/sources'
     | '/app'
+    | '/app/pipelines/$id'
   id:
     | '__root__'
     | '/'
@@ -127,10 +193,16 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/login'
     | '/signup'
+    | '/app/alerts'
     | '/app/connectors'
     | '/app/destinations'
+    | '/app/executions'
+    | '/app/pipelines'
+    | '/app/quality'
+    | '/app/settings'
     | '/app/sources'
     | '/app/'
+    | '/app/pipelines/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -192,6 +264,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSourcesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/settings': {
+      id: '/app/settings'
+      path: '/settings'
+      fullPath: '/app/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/quality': {
+      id: '/app/quality'
+      path: '/quality'
+      fullPath: '/app/quality'
+      preLoaderRoute: typeof AppQualityRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/pipelines': {
+      id: '/app/pipelines'
+      path: '/pipelines'
+      fullPath: '/app/pipelines'
+      preLoaderRoute: typeof AppPipelinesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/executions': {
+      id: '/app/executions'
+      path: '/executions'
+      fullPath: '/app/executions'
+      preLoaderRoute: typeof AppExecutionsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/destinations': {
       id: '/app/destinations'
       path: '/destinations'
@@ -206,19 +306,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConnectorsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/alerts': {
+      id: '/app/alerts'
+      path: '/alerts'
+      fullPath: '/app/alerts'
+      preLoaderRoute: typeof AppAlertsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/pipelines/$id': {
+      id: '/app/pipelines/$id'
+      path: '/$id'
+      fullPath: '/app/pipelines/$id'
+      preLoaderRoute: typeof AppPipelinesIdRouteImport
+      parentRoute: typeof AppPipelinesRoute
+    }
   }
 }
 
+interface AppPipelinesRouteChildren {
+  AppPipelinesIdRoute: typeof AppPipelinesIdRoute
+}
+
+const AppPipelinesRouteChildren: AppPipelinesRouteChildren = {
+  AppPipelinesIdRoute: AppPipelinesIdRoute,
+}
+
+const AppPipelinesRouteWithChildren = AppPipelinesRoute._addFileChildren(
+  AppPipelinesRouteChildren,
+)
+
 interface AppRouteChildren {
+  AppAlertsRoute: typeof AppAlertsRoute
   AppConnectorsRoute: typeof AppConnectorsRoute
   AppDestinationsRoute: typeof AppDestinationsRoute
+  AppExecutionsRoute: typeof AppExecutionsRoute
+  AppPipelinesRoute: typeof AppPipelinesRouteWithChildren
+  AppQualityRoute: typeof AppQualityRoute
+  AppSettingsRoute: typeof AppSettingsRoute
   AppSourcesRoute: typeof AppSourcesRoute
   AppIndexRoute: typeof AppIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAlertsRoute: AppAlertsRoute,
   AppConnectorsRoute: AppConnectorsRoute,
   AppDestinationsRoute: AppDestinationsRoute,
+  AppExecutionsRoute: AppExecutionsRoute,
+  AppPipelinesRoute: AppPipelinesRouteWithChildren,
+  AppQualityRoute: AppQualityRoute,
+  AppSettingsRoute: AppSettingsRoute,
   AppSourcesRoute: AppSourcesRoute,
   AppIndexRoute: AppIndexRoute,
 }
