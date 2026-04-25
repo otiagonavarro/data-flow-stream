@@ -9,38 +9,240 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppSourcesRouteImport } from './routes/app.sources'
+import { Route as AppSettingsRouteImport } from './routes/app.settings'
+import { Route as AppQualityRouteImport } from './routes/app.quality'
+import { Route as AppPipelinesRouteImport } from './routes/app.pipelines'
+import { Route as AppExecutionsRouteImport } from './routes/app.executions'
+import { Route as AppDestinationsRouteImport } from './routes/app.destinations'
+import { Route as AppConnectorsRouteImport } from './routes/app.connectors'
+import { Route as AppAlertsRouteImport } from './routes/app.alerts'
+import { Route as AppPipelinesIdRouteImport } from './routes/app.pipelines.$id'
 
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSourcesRoute = AppSourcesRouteImport.update({
+  id: '/sources',
+  path: '/sources',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppQualityRoute = AppQualityRouteImport.update({
+  id: '/quality',
+  path: '/quality',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPipelinesRoute = AppPipelinesRouteImport.update({
+  id: '/pipelines',
+  path: '/pipelines',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExecutionsRoute = AppExecutionsRouteImport.update({
+  id: '/executions',
+  path: '/executions',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDestinationsRoute = AppDestinationsRouteImport.update({
+  id: '/destinations',
+  path: '/destinations',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppConnectorsRoute = AppConnectorsRouteImport.update({
+  id: '/connectors',
+  path: '/connectors',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAlertsRoute = AppAlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPipelinesIdRoute = AppPipelinesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AppPipelinesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/app/alerts': typeof AppAlertsRoute
+  '/app/connectors': typeof AppConnectorsRoute
+  '/app/destinations': typeof AppDestinationsRoute
+  '/app/executions': typeof AppExecutionsRoute
+  '/app/pipelines': typeof AppPipelinesRouteWithChildren
+  '/app/quality': typeof AppQualityRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/sources': typeof AppSourcesRoute
+  '/app/': typeof AppIndexRoute
+  '/app/pipelines/$id': typeof AppPipelinesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/app/alerts': typeof AppAlertsRoute
+  '/app/connectors': typeof AppConnectorsRoute
+  '/app/destinations': typeof AppDestinationsRoute
+  '/app/executions': typeof AppExecutionsRoute
+  '/app/pipelines': typeof AppPipelinesRouteWithChildren
+  '/app/quality': typeof AppQualityRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/sources': typeof AppSourcesRoute
+  '/app': typeof AppIndexRoute
+  '/app/pipelines/$id': typeof AppPipelinesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/signup': typeof SignupRoute
+  '/app/alerts': typeof AppAlertsRoute
+  '/app/connectors': typeof AppConnectorsRoute
+  '/app/destinations': typeof AppDestinationsRoute
+  '/app/executions': typeof AppExecutionsRoute
+  '/app/pipelines': typeof AppPipelinesRouteWithChildren
+  '/app/quality': typeof AppQualityRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/sources': typeof AppSourcesRoute
+  '/app/': typeof AppIndexRoute
+  '/app/pipelines/$id': typeof AppPipelinesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/forgot-password'
+    | '/login'
+    | '/signup'
+    | '/app/alerts'
+    | '/app/connectors'
+    | '/app/destinations'
+    | '/app/executions'
+    | '/app/pipelines'
+    | '/app/quality'
+    | '/app/settings'
+    | '/app/sources'
+    | '/app/'
+    | '/app/pipelines/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/forgot-password'
+    | '/login'
+    | '/signup'
+    | '/app/alerts'
+    | '/app/connectors'
+    | '/app/destinations'
+    | '/app/executions'
+    | '/app/pipelines'
+    | '/app/quality'
+    | '/app/settings'
+    | '/app/sources'
+    | '/app'
+    | '/app/pipelines/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/forgot-password'
+    | '/login'
+    | '/signup'
+    | '/app/alerts'
+    | '/app/connectors'
+    | '/app/destinations'
+    | '/app/executions'
+    | '/app/pipelines'
+    | '/app/quality'
+    | '/app/settings'
+    | '/app/sources'
+    | '/app/'
+    | '/app/pipelines/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  LoginRoute: typeof LoginRoute
+  SignupRoute: typeof SignupRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,21 +250,124 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/sources': {
+      id: '/app/sources'
+      path: '/sources'
+      fullPath: '/app/sources'
+      preLoaderRoute: typeof AppSourcesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/settings': {
+      id: '/app/settings'
+      path: '/settings'
+      fullPath: '/app/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/quality': {
+      id: '/app/quality'
+      path: '/quality'
+      fullPath: '/app/quality'
+      preLoaderRoute: typeof AppQualityRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/pipelines': {
+      id: '/app/pipelines'
+      path: '/pipelines'
+      fullPath: '/app/pipelines'
+      preLoaderRoute: typeof AppPipelinesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/executions': {
+      id: '/app/executions'
+      path: '/executions'
+      fullPath: '/app/executions'
+      preLoaderRoute: typeof AppExecutionsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/destinations': {
+      id: '/app/destinations'
+      path: '/destinations'
+      fullPath: '/app/destinations'
+      preLoaderRoute: typeof AppDestinationsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/connectors': {
+      id: '/app/connectors'
+      path: '/connectors'
+      fullPath: '/app/connectors'
+      preLoaderRoute: typeof AppConnectorsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/alerts': {
+      id: '/app/alerts'
+      path: '/alerts'
+      fullPath: '/app/alerts'
+      preLoaderRoute: typeof AppAlertsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/pipelines/$id': {
+      id: '/app/pipelines/$id'
+      path: '/$id'
+      fullPath: '/app/pipelines/$id'
+      preLoaderRoute: typeof AppPipelinesIdRouteImport
+      parentRoute: typeof AppPipelinesRoute
+    }
   }
 }
 
+interface AppPipelinesRouteChildren {
+  AppPipelinesIdRoute: typeof AppPipelinesIdRoute
+}
+
+const AppPipelinesRouteChildren: AppPipelinesRouteChildren = {
+  AppPipelinesIdRoute: AppPipelinesIdRoute,
+}
+
+const AppPipelinesRouteWithChildren = AppPipelinesRoute._addFileChildren(
+  AppPipelinesRouteChildren,
+)
+
+interface AppRouteChildren {
+  AppAlertsRoute: typeof AppAlertsRoute
+  AppConnectorsRoute: typeof AppConnectorsRoute
+  AppDestinationsRoute: typeof AppDestinationsRoute
+  AppExecutionsRoute: typeof AppExecutionsRoute
+  AppPipelinesRoute: typeof AppPipelinesRouteWithChildren
+  AppQualityRoute: typeof AppQualityRoute
+  AppSettingsRoute: typeof AppSettingsRoute
+  AppSourcesRoute: typeof AppSourcesRoute
+  AppIndexRoute: typeof AppIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAlertsRoute: AppAlertsRoute,
+  AppConnectorsRoute: AppConnectorsRoute,
+  AppDestinationsRoute: AppDestinationsRoute,
+  AppExecutionsRoute: AppExecutionsRoute,
+  AppPipelinesRoute: AppPipelinesRouteWithChildren,
+  AppQualityRoute: AppQualityRoute,
+  AppSettingsRoute: AppSettingsRoute,
+  AppSourcesRoute: AppSourcesRoute,
+  AppIndexRoute: AppIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  LoginRoute: LoginRoute,
+  SignupRoute: SignupRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}
