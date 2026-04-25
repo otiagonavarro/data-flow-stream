@@ -18,7 +18,8 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-const nav = [
+type NavItem = { to: string; label: string; icon: typeof LayoutDashboard; exact?: boolean };
+const nav: NavItem[] = [
   { to: "/app", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { to: "/app/connectors", label: "Conectores", icon: Plug },
   { to: "/app/sources", label: "Origens", icon: Database },
@@ -28,7 +29,7 @@ const nav = [
   { to: "/app/quality", label: "Qualidade", icon: ShieldCheck },
   { to: "/app/alerts", label: "Alertas", icon: Bell },
   { to: "/app/settings", label: "Configurações", icon: Settings },
-] as const;
+];
 
 export function AppLayout({ children }: { children: ReactNode }) {
   const location = useLocation();
